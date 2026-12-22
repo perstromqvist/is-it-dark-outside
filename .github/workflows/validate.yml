@@ -1,0 +1,22 @@
+name: Validate
+
+# Manual for now. Switch to `push`/`pull_request`/`schedule` after setting the
+# repository description and topics on GitHub (HACS validation requires them).
+on:
+  workflow_dispatch:
+
+jobs:
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hacs/action@main
+        with:
+          category: integration
+          ignore: brands

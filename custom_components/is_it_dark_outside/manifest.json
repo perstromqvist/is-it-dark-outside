@@ -1,0 +1,13 @@
+{
+  "domain": "is_it_dark_outside",
+  "name": "Is It Dark Outside",
+  "codeowners": ["@perstromqvist"],
+  "config_flow": true,
+  "dependencies": ["sun"],
+  "documentation": "https://github.com/perstromqvist/is-it-dark-outside",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/perstromqvist/is-it-dark-outside/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

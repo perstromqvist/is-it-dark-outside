@@ -1,0 +1,22 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "dark": {
+        "default": "mdi:weather-sunny",
+        "state": {
+          "on": "mdi:weather-night"
+        }
+      }
+    },
+    "sensor": {
+      "margin": {
+        "default": "mdi:angle-acute"
+      }
+    },
+    "select": {
+      "level": {
+        "default": "mdi:lightbulb-on-outline"
+      }
+    }
+  }
+}

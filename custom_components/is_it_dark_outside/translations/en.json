@@ -1,0 +1,87 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Is It Dark Outside",
+        "description": "Pick the weather entity to use for cloud cover, and how long you want the lights on. The weather entity must provide a `cloud_coverage` attribute.",
+        "data": {
+          "weather_entity": "Weather entity",
+          "level": "Level"
+        },
+        "data_description": {
+          "weather_entity": "Needs a `cloud_coverage` attribute (check Developer tools > States).",
+          "level": "Eco: lights on later and off earlier. Balanced: in between. Comfort: lights on earlier and off later."
+        }
+      }
+    },
+    "error": {
+      "no_cloud_coverage": "This weather entity does not report `cloud_coverage`. Pick another weather entity (see the README for supported integrations).",
+      "weather_unavailable": "This weather entity is unavailable right now. Try again when it has data."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Is It Dark Outside",
+        "data": {
+          "weather_entity": "Weather entity",
+          "level": "Level"
+        },
+        "data_description": {
+          "weather_entity": "Needs a `cloud_coverage` attribute.",
+          "level": "Can also be changed from the Light level select entity."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Advanced tuning",
+            "description": "Defaults work for most homes. The dark threshold is: base + cloud cover x cloud weight + level offset (Eco -2, Balanced 0, Comfort +2), compared with the sun's elevation.",
+            "data": {
+              "base_threshold": "Base threshold",
+              "cloud_weight": "Cloud weight",
+              "hysteresis": "Hysteresis",
+              "delay_on": "Delay before dark",
+              "delay_off": "Delay before light"
+            },
+            "data_description": {
+              "base_threshold": "Sun elevation (degrees) below which it counts as dark in clear weather. Higher means dark earlier.",
+              "cloud_weight": "Extra degrees of threshold per percent of cloud cover. Higher means cloudy weather counts as dark sooner.",
+              "hysteresis": "Dead band (degrees) on each side of the threshold that stops flapping.",
+              "delay_on": "Minutes the margin must stay dark before the sensor turns on.",
+              "delay_off": "Minutes the margin must stay light before the sensor turns off."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "no_cloud_coverage": "This weather entity does not report `cloud_coverage`. Pick another weather entity (see the README for supported integrations).",
+      "weather_unavailable": "This weather entity is unavailable right now. Try again when it has data."
+    }
+  },
+  "selector": {
+    "level": {
+      "options": {
+        "eco": "Eco",
+        "balanced": "Balanced",
+        "comfort": "Comfort"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "margin": {
+        "name": "Sun margin"
+      }
+    },
+    "select": {
+      "level": {
+        "name": "Light level",
+        "state": {
+          "eco": "Eco",
+          "balanced": "Balanced",
+          "comfort": "Comfort"
+        }
+      }
+    }
+  }
+}

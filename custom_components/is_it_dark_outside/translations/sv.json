@@ -1,0 +1,87 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Is It Dark Outside",
+        "description": "Välj vilken väderentitet som ska ge molnighet, och hur länge du vill ha lamporna tända. Väderentiteten måste ha attributet `cloud_coverage`.",
+        "data": {
+          "weather_entity": "Väderentitet",
+          "level": "Nivå"
+        },
+        "data_description": {
+          "weather_entity": "Måste ha attributet `cloud_coverage` (se Utvecklarverktyg > Tillstånd).",
+          "level": "Eco: tänder senare och släcker tidigare. Balanserad: däremellan. Komfort: tänder tidigare och släcker senare."
+        }
+      }
+    },
+    "error": {
+      "no_cloud_coverage": "Den här väderentiteten rapporterar inte `cloud_coverage`. Välj en annan väderentitet (se README för integrationer som fungerar).",
+      "weather_unavailable": "Den här väderentiteten är otillgänglig just nu. Försök igen när den har data."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Is It Dark Outside",
+        "data": {
+          "weather_entity": "Väderentitet",
+          "level": "Nivå"
+        },
+        "data_description": {
+          "weather_entity": "Måste ha attributet `cloud_coverage`.",
+          "level": "Kan också ändras från entiteten Ljusläge."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Avancerad justering",
+            "description": "Standardvärdena passar de flesta hem. Mörkertröskeln är: grundnivå + molnighet x molnvikt + nivåförskjutning (Eco -2, Balanserad 0, Komfort +2), jämfört med solens elevation.",
+            "data": {
+              "base_threshold": "Grundnivå",
+              "cloud_weight": "Molnvikt",
+              "hysteresis": "Hysteres",
+              "delay_on": "Fördröjning till mörkt",
+              "delay_off": "Fördröjning till ljust"
+            },
+            "data_description": {
+              "base_threshold": "Solens elevation (grader) under vilken det räknas som mörkt vid klart väder. Högre ger tidigare mörkt.",
+              "cloud_weight": "Extra grader i tröskeln per procent molnighet. Högre ger att mulet väder räknas som mörkt tidigare.",
+              "hysteresis": "Dödzon (grader) på varje sida om tröskeln som stoppar flackande.",
+              "delay_on": "Minuter marginalen måste vara mörk innan sensorn slår på.",
+              "delay_off": "Minuter marginalen måste vara ljus innan sensorn slår av."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "no_cloud_coverage": "Den här väderentiteten rapporterar inte `cloud_coverage`. Välj en annan väderentitet (se README för integrationer som fungerar).",
+      "weather_unavailable": "Den här väderentiteten är otillgänglig just nu. Försök igen när den har data."
+    }
+  },
+  "selector": {
+    "level": {
+      "options": {
+        "eco": "Eco",
+        "balanced": "Balanserad",
+        "comfort": "Komfort"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "margin": {
+        "name": "Solmarginal"
+      }
+    },
+    "select": {
+      "level": {
+        "name": "Ljusläge",
+        "state": {
+          "eco": "Eco",
+          "balanced": "Balanserad",
+          "comfort": "Komfort"
+        }
+      }
+    }
+  }
+}
