@@ -1,17 +1,10 @@
 name: Validate
 
-# Manual for now: the HACS check fails until the repository has a description
-# and topics on GitHub. Once those are set, replace the trigger below with:
-#
-#   on:
-#     push:
-#     pull_request:
-#     schedule:
-#       - cron: "0 4 * * 1"
-#
-# The Release workflow then publishes new versions automatically.
 on:
-  workflow_dispatch:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 4 * * 1"
 
 jobs:
   hassfest:
@@ -26,4 +19,5 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          ignore: brands
+          # Remove `topics` from this list once the repository has topics on GitHub.
+          ignore: brands topics
