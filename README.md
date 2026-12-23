@@ -16,7 +16,7 @@
     <img src="https://img.shields.io/badge/HACS-Custom-orange.svg?style=for-the-badge" alt="HACS Custom">
   </a>
   <a href="https://github.com/perstromqvist/is-it-dark-outside/releases">
-    <img src="https://img.shields.io/github/v/release/perstromqvist/is-it-dark-outside?style=for-the-badge" alt="Latest release">
+    <img src="https://img.shields.io/github/v/release/perstromqvist/is-it-dark-outside?style=for-the-badge&v=1" alt="Latest release">
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/github/license/perstromqvist/is-it-dark-outside?style=for-the-badge" alt="License">
