@@ -1,7 +1,15 @@
 name: Validate
 
-# Manual for now. Switch to `push`/`pull_request`/`schedule` after setting the
-# repository description and topics on GitHub (HACS validation requires them).
+# Manual for now: the HACS check fails until the repository has a description
+# and topics on GitHub. Once those are set, replace the trigger below with:
+#
+#   on:
+#     push:
+#     pull_request:
+#     schedule:
+#       - cron: "0 4 * * 1"
+#
+# The Release workflow then publishes new versions automatically.
 on:
   workflow_dispatch:
 
@@ -9,13 +17,12 @@ jobs:
   hassfest:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: home-assistant/actions/hassfest@master
-
   hacs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: hacs/action@main
         with:
           category: integration

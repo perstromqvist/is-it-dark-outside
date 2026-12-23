@@ -239,3 +239,24 @@ async def test_options_flow_applies_without_reload(hass):
     set_sun(hass, -10)
     await hass.async_block_till_done()
     assert dark(hass, entry) == "on"
+
+
+async def test_entity_ids_match_readme(hass):
+    entry = await setup_entry(hass, elevation=5.0)
+    assert eid(hass, "binary_sensor", entry, "dark") == "binary_sensor.is_it_dark_outside"
+    assert eid(hass, "select", entry, "level") == "select.is_it_dark_outside_light_level"
+    assert eid(hass, "sensor", entry, "margin") == "sensor.is_it_dark_outside_sun_margin"
+
+
+async def test_diagnostics(hass):
+    from custom_components.is_it_dark_outside.diagnostics import (
+        async_get_config_entry_diagnostics,
+    )
+
+    entry = await setup_entry(hass, elevation=5.0, cloud=40)
+    data = await async_get_config_entry_diagnostics(hass, entry)
+    assert data["engine"]["level"] == "balanced"
+    assert data["engine"]["cloud_coverage_used"] == 40.0
+    assert data["engine"]["is_dark"] is False
+    assert data["sun"]["elevation"] == 5.0
+    assert data["weather"]["cloud_coverage"] == 40

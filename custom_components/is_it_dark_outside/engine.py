@@ -84,6 +84,24 @@ class DarknessEngine:
         """Return True once the weather entity has reported cloud coverage."""
         return self._last_cloud is not None
 
+    def as_diagnostics(self) -> dict[str, Any]:
+        """Return the engine's current numbers for the diagnostics download."""
+        return {
+            "is_dark": self.is_dark,
+            "margin": self.margin,
+            "level": self.level,
+            "level_offset": LEVEL_OFFSETS.get(self.level, 0.0),
+            "cloud_coverage_used": self.cloud_coverage,
+            "cloud_coverage_reported": self.cloud_known,
+            "pending_change": self._pending,
+            "weather_entity": self.weather_entity,
+            "base_threshold": self._base,
+            "cloud_weight": self._cloud_weight,
+            "hysteresis": self._hysteresis,
+            "delay_on_minutes": self._delay_on / 60,
+            "delay_off_minutes": self._delay_off / 60,
+        }
+
     # --------------------------------------------------------------- listeners
     @callback
     def async_add_listener(self, update_callback: CALLBACK_TYPE) -> Callable[[], None]:
